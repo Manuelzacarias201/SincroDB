@@ -1,0 +1,21 @@
+services:
+  mysql57_local:
+    image: mysql:5.7
+    container_name: ${DOCKER_MYSQL57_CONTAINER_NAME:-pgina-mysql57-local}
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DOCKER_MYSQL57_ROOT_PASSWORD:-RootSegura57!}
+    ports:
+      - "${DOCKER_MYSQL57_PORT:-3307}:3306"
+    volumes:
+      - mysql57_data:/var/lib/mysql
+      - ../sql/01_setup_local_mysql57.sql:/docker-entrypoint-initdb.d/10_setup_local.sql:ro
+      - ./mysql57/init/00_docker_grants.sql:/docker-entrypoint-initdb.d/20_docker_grants.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${DOCKER_MYSQL57_ROOT_PASSWORD:-RootSegura57!}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  mysql57_data:

@@ -1,0 +1,146 @@
+{
+  "descripcion": "Configuración del Sistema de Sincronización Pgina",
+  "version": "1.0",
+  "fecha_creacion": "2026-03-25",
+  
+  "bd_local": {
+    "descripcion": "MySQL 5.7 - Laboratorio (Windows o Linux)",
+    "host": "127.0.0.1",
+    "puerto": 3306,
+    "usuario": "pgina",
+    "contraseña": "pgina",
+    "base_datos": "pgina_auth",
+    "charset": "utf8mb4",
+    "timeout": 10,
+    "nota": "Esta es la BD del sistema de acceso local que NO puede actualizarse"
+  },
+  
+  "bd_remota": {
+    "descripcion": "MySQL 8.0+ - AWS RDS",
+    "host": "pgina-db-aws.c1234567890.us-east-1.rds.amazonaws.com",
+    "puerto": 3306,
+    "usuario": "syncro_user",
+    "contraseña": "SyncroPassword2026!",
+    "base_datos": "pgina_auth",
+    "charset": "utf8mb4",
+    "timeout": 15,
+    "nota": "Endpoint de AWS RDS - Reemplazar con tu endpoint real",
+    "security_group": {
+      "descripcion": "Security Group de AWS debe permitir conexión desde IP del laboratorio",
+      "puerto_abierto": 3306,
+      "direcciones_permitidas": [
+        "IP.DEL.LABORATORIO/32",
+        "comentario_reemplaza_esto_con_ip_real"
+      ]
+    }
+  },
+  
+  "sincronizacion": {
+    "intervalo_minutos": 5,
+    "descripcion": "Ejecutar sincronización cada X minutos",
+    "modo_offline": {
+      "habilitado": true,
+      "descripcion": "Si BD remota no está disponible, guardar datos localmente hasta reconectar"
+    },
+    "reintentos": {
+      "maximos": 3,
+      "espera_segundos": 30,
+      "descripcion": "Número de reintentos si falla la conexión remota"
+    }
+  },
+  
+  "tablas_sincronizadas": [
+    {
+      "nombre": "users",
+      "descripcion": "Usuarios locales del sistema",
+      "columna_pk": "user_id",
+      "columna_sync_flag": "sincronizado"
+    },
+    {
+      "nombre": "auth",
+      "descripcion": "Tabla de autenticación",
+      "columna_pk": "id",
+      "columna_sync_flag": "sincronizado"
+    },
+    {
+      "nombre": "access_logs",
+      "descripcion": "Logs de acceso (login/logout)",
+      "columna_pk": "log_id",
+      "columna_sync_flag": "sincronizado"
+    },
+    {
+      "nombre": "computers",
+      "descripcion": "Equipos/computadoras del laboratorio",
+      "columna_pk": "computer_id",
+      "columna_sync_flag": "sincronizado"
+    }
+  ],
+  
+  "logging": {
+    "nivel": "INFO",
+    "archivo": "sync_pgina.log",
+    "tamaño_maximo_mb": 10,
+    "backup_logs": 5,
+    "formato": "%(asctime)s - %(levelname)s - %(message)s"
+  },
+  
+  "notificaciones": {
+    "habilitadas": false,
+    "email": {
+      "servidor": "smtp.gmail.com",
+      "puerto": 587,
+      "usuario": "tu_email@gmail.com",
+      "contraseña": "tu_contraseña_app",
+      "destinatarios": ["jefe@laboratorio.edu"]
+    },
+    "eventos_notificados": [
+      "error_conexion_remota",
+      "fallo_sincronizacion",
+      "datos_acumulados_locales"
+    ]
+  },
+  
+  "planificacion": {
+    "linux": {
+      "metodo": "crontab",
+      "comando": "*/5 * * * * /usr/bin/python3 /opt/pgina/sync/sync_pgina.py >> /var/log/pgina_sync.log 2>&1",
+      "instalacion": "Ver setup_cron_linux.sh"
+    },
+    "windows": {
+      "metodo": "Task Scheduler",
+      "intervalo": "Cada 5 minutos",
+      "usuario": "SYSTEM",
+      "instalacion": "Ver setup_task_scheduler_windows.bat"
+    }
+  },
+  
+  "seguridad": {
+    "aws_security_group": {
+      "recomendacion": "Permitir puerto 3306 SOLO desde IP del laboratorio",
+      "protocolo": "TCP",
+      "puerto": 3306,
+      "source": "IP.DEL.LABORATORIO/32"
+    },
+    "credenciales": {
+      "almacenamiento": "Variables de entorno (.env) - NO en código fuente",
+      "cambiar_contraseñas_default": true,
+      "usar_strong_passwords": true
+    },
+    "ssl_tls": {
+      "recomendado": true,
+      "para_aws": "Considerar SSL al conectar a RDS",
+      "implementacion": "SSL/TLS en MySQL 8.0+"
+    }
+  },
+  
+  "mantenimiento": {
+    "limpieza_logs_antiguos": {
+      "dias": 30,
+      "metodo": "Automático si se implementa"
+    },
+    "verificacion_integridad": {
+      "frecuencia": "Semanal",
+      "comando": "SELECT COUNT(*) FROM pgina_auth.users WHERE sincronizado=0"
+    }
+  }
+}
