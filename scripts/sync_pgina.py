@@ -104,7 +104,7 @@ LOCAL_DB_CONFIG = {
 # IMPORTANTE: Reemplaza los valores según tu instancia AWS
 REMOTE_DB_CONFIG = {
     'host': os.getenv('DB_REMOTE_HOST', 'pgina-db-aws.c1234567890.us-east-1.rds.amazonaws.com'),
-    'user': os.getenv('DB_REMOTE_USER', 'syncro_user'),
+    'user': os.getenv('DB_REMOTE_USER', 'sincro_user'),
     'password': os.getenv('DB_REMOTE_PASSWORD', 'SyncroPassword2026!'),
     'database': os.getenv('DB_REMOTE_DATABASE', 'pgina_auth'),
     'port': _to_int(os.getenv('DB_REMOTE_PORT', '3306'), 3306),

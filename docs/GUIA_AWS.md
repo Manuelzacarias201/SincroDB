@@ -369,11 +369,11 @@ SHOW TABLES;
 -- - sync_audit
 
 -- Verificar usuario remoto
-SELECT user, host FROM mysql.user WHERE user='syncro_user';
--- Debe aparecer: syncro_user | %
+SELECT user, host FROM mysql.user WHERE user='sincro_user';
+-- Debe aparecer: sincro_user | %
 
 -- Verificar permisos
-SHOW GRANTS FOR 'syncro_user'@'%';
+SHOW GRANTS FOR 'sincro_user'@'%';
 
 EXIT;
 ```
@@ -399,7 +399,7 @@ brew install mysql-client           # Mac
 #### Paso 2: Conectar a AWS
 
 ```bash
-mysql -h 54.234.123.456 -u syncro_user -p pgina_auth
+mysql -h 54.234.123.456 -u sincro_user -p pgina_auth
 
 # Cuando pida password:
 SyncroPassword2026!
@@ -426,7 +426,7 @@ ssh -i pgina-key.pem ec2-user@54.234.123.456
 mysql -u root -p
 
 USE pgina_auth;
-SHOW GRANTS FOR 'syncro_user'@'%';
+SHOW GRANTS FOR 'sincro_user'@'%';
 SHOW VARIABLES LIKE 'port';
 EXIT;
 
@@ -457,7 +457,7 @@ Tipo 2: DNS Name
 {
   "bd_remota": {
     "host": "54.234.123.456",  // o el DNS name
-    "usuario": "syncro_user",
+    "usuario": "sincro_user",
     "contraseña": "SyncroPassword2026!",
     "base_datos": "pgina_auth"
   }
@@ -513,7 +513,7 @@ Pero para este proyecto, los créditos son suficientes.
 - [ ] Script 02 ejecutado
 - [ ] BD pgina_auth: Creada
 - [ ] Tablas: Creadas
-- [ ] Usuario syncro_user: Creado
+- [ ] Usuario sincro_user: Creado
 - [ ] Permisos: Asignados
 
 ### ✓ Conectividad

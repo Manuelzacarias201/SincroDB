@@ -126,7 +126,7 @@ monitor_pgina.py
 
 - [x] Credenciales NO en código (variables de entorno)
 - [x] Usuario pgina: acceso local solo (127.0.0.1)
-- [x] Usuario syncro_user: acceso remoto con permisos limitados
+- [x] Usuario sincro_user: acceso remoto con permisos limitados
 - [x] Security Group AWS: Restringe puerto 3306
 - [x] Contraseñas configurable (no hardcodeadas)
 - [x] SQL injection prevenido (prepared statements)

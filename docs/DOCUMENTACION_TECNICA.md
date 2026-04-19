@@ -299,7 +299,7 @@ scripts\setup_task_scheduler_windows.bat
   },
   "bd_remota": {
     "host": "pgina-db-aws.c1234567890.us-east-1.rds.amazonaws.com",
-    "usuario": "syncro_user",
+    "usuario": "sincro_user",
     "contraseña": "SyncroPassword2026!",
     "base_datos": "pgina_auth"
   },
@@ -318,7 +318,7 @@ export DB_LOCAL_HOST=127.0.0.1
 export DB_LOCAL_USER=pgina
 export DB_LOCAL_PASS=pgina
 export DB_REMOTE_HOST=pgina-db-aws.c1234567890.us-east-1.rds.amazonaws.com
-export DB_REMOTE_USER=syncro_user
+export DB_REMOTE_USER=sincro_user
 export DB_REMOTE_PASS=SyncroPassword2026!
 ```
 
@@ -395,7 +395,7 @@ mysql -u pgina -p pgina_auth -e "UPDATE users SET sincronizado=0 WHERE 1=1;"
 **Solución:**
 ```bash
 # 1. Verificar BD remota
-mysql -h pgina-db-aws.c1234567890.us-east-1.rds.amazonaws.com -u syncro_user -p
+mysql -h pgina-db-aws.c1234567890.us-east-1.rds.amazonaws.com -u sincro_user -p
 
 # 2. Verificar Security Group en AWS
 # -> EC2 → Security Groups → Inbound Rules
@@ -415,7 +415,7 @@ telnet tu.aws.ip 3306
 **Si ya hay duplicados:**
 ```bash
 # Limpiar tabla remota (CUIDADO)
-mysql -h aws.endpoint -u syncro_user -p pgina_auth -e "DELETE FROM users WHERE user_id NOT IN (SELECT MAX(user_id) FROM users GROUP BY user_name);"
+mysql -h aws.endpoint -u sincro_user -p pgina_auth -e "DELETE FROM users WHERE user_id NOT IN (SELECT MAX(user_id) FROM users GROUP BY user_name);"
 ```
 
 ### Monitoreo de Sincronización Fallida
@@ -476,7 +476,7 @@ DB_LOCAL_HOST=127.0.0.1
 DB_LOCAL_USER=pgina
 DB_LOCAL_PASS=pgina
 DB_REMOTE_HOST=aws.endpoint
-DB_REMOTE_USER=syncro_user
+DB_REMOTE_USER=sincro_user
 DB_REMOTE_PASS=StrongPassword!2026
 ```
 
@@ -484,7 +484,7 @@ DB_REMOTE_PASS=StrongPassword!2026
 
 ```bash
 # En MySQL 8.0, requerir SSL
-ALTER USER 'syncro_user'@'%' REQUIRE SSL;
+ALTER USER 'sincro_user'@'%' REQUIRE SSL;
 FLUSH PRIVILEGES;
 ```
 
@@ -523,7 +523,7 @@ Solución:
 ```
 Solución:
 1. ¿Endpoint AWS es correcto?
-   mysql -h pgina-db-aws.xxx -u syncro_user -p
+   mysql -h pgina-db-aws.xxx -u sincro_user -p
    
 2. ¿Security Group permite conexión?
    AWS Console → EC2 → Security Groups

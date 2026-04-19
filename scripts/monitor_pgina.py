@@ -21,22 +21,56 @@ from mysql.connector import Error
 from datetime import datetime
 import sys
 import os
+from pathlib import Path
+
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    load_dotenv = None
+
+
+def _cargar_variables_entorno() -> None:
+    """Cargar variables de entorno desde ubicaciones comunes de .env."""
+    rutas_posibles = [
+        Path(__file__).resolve().parent / '.env',
+        Path(__file__).resolve().parent.parent / 'config' / '.env',
+        Path.cwd() / '.env'
+    ]
+
+    if load_dotenv is None:
+        return
+
+    for ruta in rutas_posibles:
+        if ruta.exists():
+            load_dotenv(dotenv_path=ruta)
+            break
+
+
+def _to_int(valor: str, default: int) -> int:
+    """Convertir string a int con fallback seguro."""
+    try:
+        return int(valor)
+    except (TypeError, ValueError):
+        return default
+
+
+_cargar_variables_entorno()
 
 # Configuración (igual que sync_pgina.py)
 LOCAL_DB_CONFIG = {
-    'host': '127.0.0.1',
-    'user': 'pgina',
-    'password': 'pgina',
-    'database': 'pgina_auth',
-    'port': 3306
+    'host': os.getenv('DB_LOCAL_HOST', '127.0.0.1'),
+    'user': os.getenv('DB_LOCAL_USER', 'pgina'),
+    'password': os.getenv('DB_LOCAL_PASSWORD', 'pgina'),
+    'database': os.getenv('DB_LOCAL_DATABASE', 'pgina_auth'),
+    'port': _to_int(os.getenv('DB_LOCAL_PORT', '3307'), 3307)
 }
 
 REMOTE_DB_CONFIG = {
-    'host': 'pgina-db-aws.c1234567890.us-east-1.rds.amazonaws.com',
-    'user': 'syncro_user',
-    'password': 'SyncroPassword2026!',
-    'database': 'pgina_auth',
-    'port': 3306
+    'host': os.getenv('DB_REMOTE_HOST', 'pgina-db-aws.c1234567890.us-east-1.rds.amazonaws.com'),
+    'user': os.getenv('DB_REMOTE_USER', 'sincro_user'),
+    'password': os.getenv('DB_REMOTE_PASSWORD', 'SyncroPassword2026!'),
+    'database': os.getenv('DB_REMOTE_DATABASE', 'pgina_auth'),
+    'port': _to_int(os.getenv('DB_REMOTE_PORT', '3306'), 3306)
 }
 
 TABLES = ['users', 'auth', 'computers', 'access_logs']

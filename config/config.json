@@ -6,7 +6,7 @@
   "bd_local": {
     "descripcion": "MySQL 5.7 - Laboratorio (Windows o Linux)",
     "host": "127.0.0.1",
-    "puerto": 3306,
+    "puerto": 3307,
     "usuario": "pgina",
     "contraseña": "pgina",
     "base_datos": "pgina_auth",
@@ -19,7 +19,7 @@
     "descripcion": "MySQL 8.0+ - AWS RDS",
     "host": "pgina-db-aws.c1234567890.us-east-1.rds.amazonaws.com",
     "puerto": 3306,
-    "usuario": "syncro_user",
+    "usuario": "sincro_user",
     "contraseña": "SyncroPassword2026!",
     "base_datos": "pgina_auth",
     "charset": "utf8mb4",

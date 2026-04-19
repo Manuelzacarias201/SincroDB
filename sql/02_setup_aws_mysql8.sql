@@ -155,4 +155,4 @@ GROUP BY c.computer_id;
 -- VERIFICACIÓN FINAL
 -- ============================================================================
 SHOW TABLES;
-SHOW GRANTS FOR 'syncro_user'@'%';
+SHOW GRANTS FOR 'sincro_user'@'%';

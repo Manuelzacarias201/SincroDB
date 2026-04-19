@@ -173,7 +173,7 @@ FOR EACH tabla (users, auth, access_logs, computers)
 
 ```
 BD Local Docker: 127.0.0.1:3307, usuario=pgina, contraseña=pgina
-BD AWS:    usuario=syncro_user, contraseña=SyncroPassword2026!
+BD AWS:    usuario=sincro_user, contraseña=SyncroPassword2026!
 ```
 
 ### AWS Security Group (CRÍTICO)

@@ -1,6 +1,7 @@
 services:
   mysql57_local:
     image: mysql:5.7
+    platform: linux/amd64
     container_name: ${DOCKER_MYSQL57_CONTAINER_NAME:-pgina-mysql57-local}
     restart: unless-stopped
     environment:
